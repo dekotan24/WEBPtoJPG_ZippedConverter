@@ -1,9 +1,3 @@
-using System.Drawing.Imaging;
-using System.IO.Compression;
-using System.Text;
-using ImageProcessor;
-using ImageProcessor.Plugins.WebP.Imaging.Formats;
-
 namespace WEBPtoJPG_ZippedConverter
 {
 	public partial class Main : Form
@@ -11,7 +5,6 @@ namespace WEBPtoJPG_ZippedConverter
 		public static readonly string AppName = "WebpToJpg ZippedConverter";
 		public static readonly string AppVer = "1.2.0";
 		private string randomKey = string.Empty;
-		public string message = string.Empty;
 
 		public Main()
 		{
@@ -34,38 +27,35 @@ namespace WEBPtoJPG_ZippedConverter
 		private void importZipFileBrowseButton_Click(object sender, EventArgs e)
 		{
 			openFileDialog1 = new OpenFileDialog();
-			openFileDialog1.Title = "•ÏŠ·Œ³ZIPƒtƒ@ƒCƒ‹‚ğ‘I‘ğ";
-			openFileDialog1.Filter = "ZIPƒtƒ@ƒCƒ‹(*.zip)|*.zip";
+			openFileDialog1.Title = "ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½Iï¿½ï¿½";
+			openFileDialog1.Filter = "ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½(*.zip)|*.zip";
 			openFileDialog1.FileName = "";
 			if (openFileDialog1.ShowDialog() != DialogResult.Cancel)
 			{
 				importZipFilePathText.Text = openFileDialog1.FileName;
 				autoComplete(openFileDialog1.FileName);
 			}
-			return;
 		}
 
 		private void importZipDirectoryBrowseButton_Click(object sender, EventArgs e)
 		{
 			folderBrowserDialog1 = new FolderBrowserDialog();
-			folderBrowserDialog1.Description = "•ÏŠ·Œ³ZIPƒtƒ@ƒCƒ‹‚ªŠÜ‚Ü‚ê‚éƒtƒHƒ‹ƒ_‚ğ‘I‘ğ";
+			folderBrowserDialog1.Description = "ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½Ü‚Ü‚ï¿½ï¿½tï¿½Hï¿½ï¿½ï¿½_ï¿½ï¿½Iï¿½ï¿½";
 			if (folderBrowserDialog1.ShowDialog() != DialogResult.Cancel)
 			{
 				importZipDirectoryPathText.Text = folderBrowserDialog1.SelectedPath;
 				autoComplete(folderBrowserDialog1.SelectedPath);
 			}
-			return;
 		}
 
 		private void workFolderBrowseText_Click(object sender, EventArgs e)
 		{
 			folderBrowserDialog1 = new FolderBrowserDialog();
-			folderBrowserDialog1.Description = "ì‹ÆƒtƒHƒ‹ƒ_‚ğ‘I‘ğ";
+			folderBrowserDialog1.Description = "ï¿½ï¿½Æƒtï¿½Hï¿½ï¿½ï¿½_ï¿½ï¿½Iï¿½ï¿½";
 			if (folderBrowserDialog1.ShowDialog() != DialogResult.Cancel)
 			{
 				workFolderPathText.Text = folderBrowserDialog1.SelectedPath;
 			}
-			return;
 		}
 
 		private void exportZipFileBrowseButton_Click(object sender, EventArgs e)
@@ -73,8 +63,8 @@ namespace WEBPtoJPG_ZippedConverter
 			if (importZipFileRadio.Checked)
 			{
 				saveFileDialog1 = new SaveFileDialog();
-				saveFileDialog1.Title = "•ÏŠ·ŒãZIPƒtƒ@ƒCƒ‹•Û‘¶æ‚ğ‘I‘ğ";
-				saveFileDialog1.Filter = "ZIPƒtƒ@ƒCƒ‹(*.zip)|*.zip";
+				saveFileDialog1.Title = "ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Û‘ï¿½ï¿½ï¿½ï¿½Iï¿½ï¿½";
+				saveFileDialog1.Filter = "ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½(*.zip)|*.zip";
 				saveFileDialog1.FileName = "";
 				if (saveFileDialog1.ShowDialog() != DialogResult.Cancel)
 				{
@@ -84,56 +74,55 @@ namespace WEBPtoJPG_ZippedConverter
 			else
 			{
 				folderBrowserDialog1 = new FolderBrowserDialog();
-				folderBrowserDialog1.Description = "•ÏŠ·Œã‚ÌZIPƒtƒ@ƒCƒ‹‚ğ•Û‘¶‚·‚éƒtƒHƒ‹ƒ_‚ğ‘I‘ğ";
+				folderBrowserDialog1.Description = "ï¿½ÏŠï¿½ï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½Û‘ï¿½ï¿½ï¿½ï¿½ï¿½tï¿½Hï¿½ï¿½ï¿½_ï¿½ï¿½Iï¿½ï¿½";
 				if (folderBrowserDialog1.ShowDialog() != DialogResult.Cancel)
 				{
-					workFolderPathText.Text = folderBrowserDialog1.SelectedPath;
+					exportZipPathText.Text = folderBrowserDialog1.SelectedPath;
 				}
 			}
-			return;
 		}
 
 		private void executeButton_Click(object sender, EventArgs e)
 		{
 			if (importZipFilePathText.Text.Trim().Length == 0 && importZipFileRadio.Checked)
 			{
-				MessageBox.Show("QÆŒ³ZIPƒtƒ@ƒCƒ‹‚Í•K{‚Å‚·B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½Qï¿½ÆŒï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Í•Kï¿½{ï¿½Å‚ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				importZipFilePathText.Focus();
 				return;
 			}
 			if (importZipDirectoryPathText.Text.Trim().Length == 0 && importZipDirectoryRadio.Checked)
 			{
-				MessageBox.Show("QÆŒ³ZIPƒfƒBƒŒƒNƒgƒŠ‚Í•K{‚Å‚·B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½Qï¿½ÆŒï¿½ZIPï¿½fï¿½Bï¿½ï¿½ï¿½Nï¿½gï¿½ï¿½ï¿½Í•Kï¿½{ï¿½Å‚ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				importZipDirectoryPathText.Focus();
 				return;
 			}
 			if (workFolderPathText.Text.Trim().Length == 0)
 			{
-				MessageBox.Show("ƒ[ƒNƒtƒHƒ‹ƒ_‚Í•K{‚Å‚·B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½ï¿½ï¿½[ï¿½Nï¿½tï¿½Hï¿½ï¿½ï¿½_ï¿½Í•Kï¿½{ï¿½Å‚ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				workFolderPathText.Focus();
 				return;
 			}
 			if (exportZipPathText.Text.Trim().Length == 0)
 			{
-				MessageBox.Show("•ÏŠ·ŒãZIPƒtƒ@ƒCƒ‹‚Í•K{‚Å‚·B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Í•Kï¿½{ï¿½Å‚ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				exportZipPathText.Focus();
 				return;
 			}
 			if (File.Exists(exportZipPathText.Text.Trim()))
 			{
-				MessageBox.Show("•ÏŠ·ŒãZIPƒtƒ@ƒCƒ‹ƒpƒX‚ÍŠù‚É‘¶İ‚µ‚Ä‚¢‚Ü‚·B\n‘¶İ‚µ‚È‚¢ƒtƒ@ƒCƒ‹–¼‚ğw’è‚µ‚Ä‚­‚¾‚³‚¢B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½pï¿½Xï¿½ÍŠï¿½ï¿½É‘ï¿½ï¿½İ‚ï¿½ï¿½Ä‚ï¿½ï¿½Ü‚ï¿½ï¿½B\nï¿½ï¿½ï¿½İ‚ï¿½ï¿½È‚ï¿½ï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½wï¿½è‚µï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				exportZipPathText.Focus();
 				return;
 			}
 			if (!(Path.GetExtension(importZipFilePathText.Text.Trim()).ToUpper() == ".ZIP") && importZipFileRadio.Checked)
 			{
-				MessageBox.Show("QÆŒ³ZIPƒtƒ@ƒCƒ‹ƒpƒX‚ÍZIPƒtƒ@ƒCƒ‹‚Å‚Í‚ ‚è‚Ü‚¹‚ñB", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½Qï¿½ÆŒï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½pï¿½Xï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Å‚Í‚ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				importZipFilePathText.Focus();
 				return;
 			}
 			if (!(Path.GetExtension(exportZipPathText.Text.Trim()).ToUpper() == ".ZIP") && importZipFileRadio.Checked)
 			{
-				MessageBox.Show("•ÏŠ·ŒãZIPƒtƒ@ƒCƒ‹ƒpƒX‚ÍZIPƒtƒ@ƒCƒ‹‚Å‚Í‚ ‚è‚Ü‚¹‚ñB", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				MessageBox.Show("ï¿½ÏŠï¿½ï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½pï¿½Xï¿½ï¿½ZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Å‚Í‚ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½B", AppName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 				exportZipPathText.Focus();
 				return;
 			}
@@ -149,7 +138,7 @@ namespace WEBPtoJPG_ZippedConverter
 
 			logText.Clear();
 			logText.AppendText(AppName + " Ver." + AppVer);
-			addInfoMessage("ˆ—ŠJnIˆ—‚Í•ÊƒXƒŒƒbƒh‚ÅÀs‚³‚ê‚Ä‚¢‚Ü‚·Bƒ_ƒCƒAƒƒO‚ª•\¦‚³‚ê‚é‚Ü‚Å‚µ‚Î‚ç‚­‚¨‘Ò‚¿‰º‚³‚¢B\n‘ÎÛƒtƒ@ƒCƒ‹F" + importPath + "\nƒ[ƒNƒL[F" + workKey);
+			addInfoMessage("ï¿½ï¿½ï¿½ï¿½ï¿½Jï¿½nï¿½Iï¿½ï¿½ï¿½ï¿½ï¿½Í•ÊƒXï¿½ï¿½ï¿½bï¿½hï¿½Åï¿½ï¿½sï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½Ü‚ï¿½ï¿½Bï¿½_ï¿½Cï¿½Aï¿½ï¿½ï¿½Oï¿½ï¿½ï¿½\ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü‚Å‚ï¿½ï¿½Î‚ç‚­ï¿½ï¿½ï¿½Ò‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B\nï¿½ÎÛƒtï¿½@ï¿½Cï¿½ï¿½ï¿½F" + importPath + "\nï¿½ï¿½ï¿½[ï¿½Nï¿½Lï¿½[ï¿½F" + workKey);
 
 			Thread t = new Thread(new ThreadStart(() =>
 			{
@@ -162,27 +151,18 @@ namespace WEBPtoJPG_ZippedConverter
 			importZipFilePathText.Text = exportZipPathText.Text = importZipDirectoryPathText.Text = string.Empty;
 		}
 
-		public void addInfoMessage(string message)
+		public void addInfoMessage(string msg)
 		{
-			StringBuilder sb = new StringBuilder();
-			sb.Append("\n[INFO] ").Append(message).Append(" (").Append(DateTime.Now).Append(")");
-			message = sb.ToString();
+			string formattedMessage = "\n[INFO] " + msg + " (" + DateTime.Now + ")";
 
 			if (this.InvokeRequired)
 			{
-				this.Invoke(new Action(this.writeLog));
+				this.Invoke(new Action(() => logText.AppendText(formattedMessage)));
 			}
 			else
 			{
-				logText.AppendText(message);
+				logText.AppendText(formattedMessage);
 			}
-			return;
-		}
-
-		private void writeLog()
-		{
-			logText.AppendText(message);
-			return;
 		}
 
 		private void autoComplete(string basePath)
@@ -190,12 +170,12 @@ namespace WEBPtoJPG_ZippedConverter
 			string fullPath = string.Empty;
 			if (!Directory.Exists(basePath))
 			{
-				// ƒtƒ@ƒCƒ‹‚Ìê‡
+				// ï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½Ìê‡
 				fullPath = Path.Combine(Path.GetDirectoryName(basePath), Path.GetFileNameWithoutExtension(basePath) + "_convert.zip");
 			}
 			else
 			{
-				// ƒtƒHƒ‹ƒ_‚Ìê‡
+				// ï¿½tï¿½Hï¿½ï¿½ï¿½_ï¿½Ìê‡
 				fullPath = Path.Combine(Path.GetDirectoryName(basePath), "convert");
 			}
 			exportZipPathText.Text = fullPath;
@@ -203,10 +183,10 @@ namespace WEBPtoJPG_ZippedConverter
 
 		private void AddItem_DragDrop(object sender, DragEventArgs e)
 		{
-			// DataFormats.FileDrop‚ğ—^‚¦‚ÄAGetDataPresent()ƒƒ\ƒbƒh‚ğŒÄ‚Ño‚·B
+			// DataFormats.FileDropï¿½ï¿½^ï¿½ï¿½ï¿½ÄAGetDataPresent()ï¿½ï¿½ï¿½\ï¿½bï¿½hï¿½ï¿½ï¿½Ä‚Ñoï¿½ï¿½ï¿½B
 			var dropTarget = (string[])e.Data.GetData(DataFormats.FileDrop, false);
 
-			// GetData‚É‚æ‚èæ“¾‚µ‚½StringŒ^‚Ì”z—ñ‚©‚ç—v‘f‚ğæ‚èo‚·B
+			// GetDataï¿½É‚ï¿½ï¿½æ“¾ï¿½ï¿½ï¿½ï¿½Stringï¿½^ï¿½Ì”zï¿½ñ‚©‚ï¿½vï¿½fï¿½ï¿½ï¿½ï¿½ï¿½oï¿½ï¿½ï¿½B
 			var targetFile = dropTarget[0];
 
 			if (File.Exists(targetFile))
@@ -230,15 +210,15 @@ namespace WEBPtoJPG_ZippedConverter
 
 		private void AddItem_DragEnter(object sender, DragEventArgs e)
 		{
-			// ƒ}ƒEƒXƒ|ƒCƒ“ƒ^[Œ`ó•ÏX
+			// ï¿½}ï¿½Eï¿½Xï¿½|ï¿½Cï¿½ï¿½ï¿½^ï¿½[ï¿½`ï¿½ï¿½ÏX
 			//
 			// DragDropEffects
-			//  Copy  :ƒf[ƒ^‚ªƒhƒƒbƒvæ‚ÉƒRƒs[‚³‚ê‚æ‚¤‚Æ‚µ‚Ä‚¢‚éó‘Ô
-			//  Move  :ƒf[ƒ^‚ªƒhƒƒbƒvæ‚ÉˆÚ“®‚³‚ê‚æ‚¤‚Æ‚µ‚Ä‚¢‚éó‘Ô
-			//  Scroll:ƒf[ƒ^‚É‚æ‚Á‚Äƒhƒƒbƒvæ‚ÅƒXƒNƒ[ƒ‹‚ªŠJn‚³‚ê‚æ‚¤‚Æ‚µ‚Ä‚¢‚éó‘ÔA‚ ‚é‚¢‚ÍŒ»İƒXƒNƒ[ƒ‹’†‚Å‚ ‚éó‘Ô
-			//  All   :ã‚Ì3‚Â‚ğ‘g‚İ‡‚í‚¹‚½‚à‚Ì
-			//  Link  :ƒf[ƒ^‚ÌƒŠƒ“ƒN‚ªƒhƒƒbƒvæ‚Éì¬‚³‚ê‚æ‚¤‚Æ‚µ‚Ä‚¢‚éó‘Ô
-			//  None  :‚¢‚©‚È‚éƒf[ƒ^‚àƒhƒƒbƒvæ‚ªó‚¯•t‚¯‚æ‚¤‚Æ‚µ‚È‚¢ó‘Ô
+			//  Copy  :ï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½hï¿½ï¿½ï¿½bï¿½vï¿½ï¿½ÉƒRï¿½sï¿½[ï¿½ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½
+			//  Move  :ï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½hï¿½ï¿½ï¿½bï¿½vï¿½ï¿½ÉˆÚ“ï¿½ï¿½ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½
+			//  Scroll:ï¿½fï¿½[ï¿½^ï¿½É‚ï¿½ï¿½ï¿½Äƒhï¿½ï¿½ï¿½bï¿½vï¿½ï¿½ÅƒXï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½Jï¿½nï¿½ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ÔAï¿½ï¿½ï¿½é‚¢ï¿½ÍŒï¿½ï¿½İƒXï¿½Nï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½Å‚ï¿½ï¿½ï¿½ï¿½ï¿½
+			//  All   :ï¿½ï¿½ï¿½3ï¿½Â‚ï¿½gï¿½İï¿½ï¿½í‚¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+			//  Link  :ï¿½fï¿½[ï¿½^ï¿½Ìƒï¿½ï¿½ï¿½ï¿½Nï¿½ï¿½ï¿½hï¿½ï¿½ï¿½bï¿½vï¿½ï¿½Éì¬ï¿½ï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½
+			//  None  :ï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½fï¿½[ï¿½^ï¿½ï¿½ï¿½hï¿½ï¿½ï¿½bï¿½vï¿½æ‚ªï¿½ó‚¯•tï¿½ï¿½ï¿½æ‚¤ï¿½Æ‚ï¿½ï¿½È‚ï¿½ï¿½ï¿½ï¿½
 
 			if (e.Data.GetDataPresent(DataFormats.FileDrop))
 			{
@@ -252,36 +232,20 @@ namespace WEBPtoJPG_ZippedConverter
 
 		private void oldFileDelCheck_CheckedChanged(object sender, EventArgs e)
 		{
-			if (oldFileDelCheck.Checked)
-			{
-				renameCheck.Enabled = true;
-				if (renameCheck.Checked)
-				{
-					groupBox2.Enabled = false;
-				}
-				else
-				{
-					groupBox2.Enabled = true;
-				}
-			}
-			else
-			{
-				renameCheck.Enabled = false;
-				groupBox2.Enabled = true;
-			}
+			renameCheck.Enabled = oldFileDelCheck.Checked;
+			groupBox2.Enabled = !(oldFileDelCheck.Checked && renameCheck.Checked);
 		}
 
 		private void generateNewRandomKey()
 		{
-			// ƒ‰ƒ“ƒ_ƒ€ƒ[ƒNƒL[ì¬
-			var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".EnumerateRunes().ToArray();
-			var builder = new System.Text.StringBuilder();
-			Random r = new Random();
-			for (int i = 0; i < 5; i++)
+			const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+			var random = new Random();
+			var builder = new char[5];
+			for (int i = 0; i < builder.Length; i++)
 			{
-				builder.Append(chars[r.Next(chars.Length)]);
+				builder[i] = chars[random.Next(chars.Length)];
 			}
-			randomKey = builder.ToString();
+			randomKey = new string(builder);
 		}
 
 		private void importZipFileRadio_CheckedChanged(object sender, EventArgs e)
@@ -304,19 +268,12 @@ namespace WEBPtoJPG_ZippedConverter
 
 		private void renameCheck_CheckedChanged(object sender, EventArgs e)
 		{
-			if (renameCheck.Checked)
-			{
-				groupBox2.Enabled = false;
-			}
-			else
-			{
-				groupBox2.Enabled = true;
-			}
+			groupBox2.Enabled = !renameCheck.Checked;
 		}
 
 		private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
 		{
-			MessageBox.Show("y’ˆÓIz\nE–{ƒc[ƒ‹‚ğg—p‚·‚é‚ÆAZIPƒtƒ@ƒCƒ‹“à‚ÌƒfƒBƒŒƒNƒgƒŠ\‘¢‚ª‰ó‚ê‚Ü‚·B\ni‘S‚Ä‚Ìƒtƒ@ƒCƒ‹‚ªƒ‹[ƒgƒpƒX‚Éˆ³k‚³‚ê‚Ü‚·j\n\nEã‹L‚Ìd—lãA“¯‚¶–¼‘O‚Ìƒtƒ@ƒCƒ‹‚ª”í‚é‚Æ—\Šú‚¹‚Ê•s‹ï‡‚ª”­¶‚·‚é‰Â”\«‚ª‚‚¢‚Å‚·B\n\nE•¶šƒR[ƒh‚ÍShift-JIS‚Ì‚İ‘Î‰‚µ‚Ä‚¢‚Ü‚·B\nƒGƒ“ƒR[ƒh‚ªˆá‚¤‚ÆA‰ğ“€‚ÉƒGƒ‰[‚É‚È‚éê‡‚ª‚ ‚è‚Ü‚·B\nShift-JIS‚ÅÄˆ³k‚µ‚Ä‚­‚¾‚³‚¢B\n\n‚¢‚©‚È‚é‘¹ŠQE‘¹¸‚È‚Ç‚àˆêØ‚ÌÓ”C‚ğ•‰‚¢‚Ü‚¹‚ñB\n©ŒÈÓ”C‚Å‚²—˜—p‚­‚¾‚³‚¢B", "ƒŠƒ“ƒN‚ÉŒ©‚¹‚©‚¯‚Äƒ_ƒCƒAƒƒO", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show("ï¿½yï¿½ï¿½ï¿½ÓIï¿½z\nï¿½Eï¿½{ï¿½cï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½gï¿½pï¿½ï¿½ï¿½ï¿½ÆAZIPï¿½tï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½Ìƒfï¿½Bï¿½ï¿½ï¿½Nï¿½gï¿½ï¿½ï¿½\ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½B\nï¿½iï¿½Sï¿½Ä‚Ìƒtï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½[ï¿½gï¿½pï¿½Xï¿½Éˆï¿½ï¿½kï¿½ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½j\n\nï¿½Eï¿½ï¿½Lï¿½Ìdï¿½lï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Oï¿½Ìƒtï¿½@ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ—\ï¿½ï¿½ï¿½ï¿½ï¿½Ê•sï¿½ï‡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Â”\ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å‚ï¿½ï¿½B\n\nï¿½Eï¿½ï¿½ï¿½ï¿½ï¿½Rï¿½[ï¿½hï¿½ï¿½Shift-JISï¿½Ì‚İ‘Î‰ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½Ü‚ï¿½ï¿½B\nï¿½Gï¿½ï¿½ï¿½Rï¿½[ï¿½hï¿½ï¿½ï¿½á‚¤ï¿½ÆAï¿½ğ“€ï¿½ï¿½ÉƒGï¿½ï¿½ï¿½[ï¿½É‚È‚ï¿½ê‡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü‚ï¿½ï¿½B\nShift-JISï¿½ÅÄˆï¿½ï¿½kï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B\n\nï¿½ï¿½ï¿½ï¿½ï¿½È‚é‘¹ï¿½Qï¿½Eï¿½ï¿½ï¿½ï¿½ï¿½È‚Ç‚ï¿½ï¿½ï¿½Ø‚ÌÓ”Cï¿½ğ•‰‚ï¿½ï¿½Ü‚ï¿½ï¿½ï¿½B\nï¿½ï¿½ï¿½ÈÓ”Cï¿½Å‚ï¿½ï¿½ï¿½ï¿½pï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½B", "ï¿½ï¿½ï¿½ï¿½ï¿½Nï¿½ÉŒï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äƒ_ï¿½Cï¿½Aï¿½ï¿½ï¿½O", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 	}
 }
